@@ -234,8 +234,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .player .disc img{width:86%;height:86%;object-fit:contain}
 .player.on .disc{animation:spin 6s linear infinite;border-color:var(--mg)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.ythide{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden}
-.ythide iframe{width:200px;height:200px;border:0}
+/* mini video visible (YouTube solo cuenta vistas de reproductores visibles de 200x200 o más) */
+.ythide{position:fixed;right:18px;bottom:92px;width:200px;height:200px;border-radius:14px;overflow:hidden;background:#000;border:2px solid var(--mg);box-shadow:0 12px 34px rgba(0,0,0,.6);z-index:61;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s}
+.player.on .ythide{opacity:1;transform:none;pointer-events:auto}
+.ythide iframe{width:200px;height:200px;border:0;display:block}
+body.pon .fwa{bottom:310px}
 .snd{background:var(--mg);color:#fff;border:0;border-radius:30px;padding:9px 16px;font:600 12px 'Poppins';cursor:pointer;animation:pulse2 1.8s infinite;white-space:nowrap}
 @keyframes pulse2{50%{transform:scale(1.06)}}
 .vid .yt-fb{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;gap:10px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 70%);font:600 13px 'Poppins';text-align:center}
@@ -491,7 +494,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <div class="player" id="player">
   <div class="bar"><i id="prog"></i></div>
-  <div class="disc"><img src="img/icon.png" alt=""></div><div class="ythide" aria-hidden="true"><div id="ytp"></div></div>
+  <div class="disc"><img src="img/icon.png" alt=""></div><div class="ythide" title="Sonando ahora"><div id="ytp"></div></div>
   <div class="t"><b><span class="eq"><i></i><i></i><i></i><i></i></span><span id="tt">Show en vivo</span></b><small><span class="lv">● En vivo</span> DJ Cristian Aguirre</small></div>
   <button class="snd" id="snd" hidden>🔊 Activar sonido</button>
   <button class="pb" id="prev" aria-label="Anterior">⏮</button>
@@ -596,7 +599,7 @@ window.onYouTubeIframeAPIReady=()=>{
    // intentamos sonar directo; si el navegador lo bloquea, arranca en silencio y suena al primer toque
    if(wantSound){unlock();return}
    bar.mute();bar.playVideo()},
-  onStateChange:e=>{pbtn.textContent=e.data===1?'❚❚':'▶';document.getElementById('player').classList.toggle('on',e.data===1);if(e.data===0)go(ti+1)},
+  onStateChange:e=>{pbtn.textContent=e.data===1?'❚❚':'▶';document.getElementById('player').classList.toggle('on',e.data===1);document.body.classList.toggle('pon',e.data===1);if(e.data===0)go(ti+1)},
   onError:()=>{markBlocked(TRACKS[ti].id);go(ti+1)}}});
  setInterval(()=>{if(ready&&bar.getDuration)document.getElementById('prog').style.width=(bar.getCurrentTime()/bar.getDuration()*100||0)+'%'},500)};
 
