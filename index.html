@@ -172,7 +172,7 @@ section{padding:110px 0}
 .eqb i{width:4px;background:var(--mg);animation:eqb 1s infinite alternate}
 .eqb i:nth-child(2){animation-delay:.2s}.eqb i:nth-child(3){animation-delay:.4s}.eqb i:nth-child(4){animation-delay:.1s}.eqb i:nth-child(5){animation-delay:.3s}
 @keyframes eqb{from{height:4px}to{height:26px}}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--mg) transparent}.reel{scroll-snap-align:start}
 .reel{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;padding:3px;background:linear-gradient(160deg,#fff,var(--mg) 55%,#300)}
 .reel video{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block;background:#000}
 .reel .mu{all:unset;cursor:pointer;position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:18px;backdrop-filter:blur(4px)}
@@ -381,6 +381,7 @@ body.vidoff .player .disc{cursor:pointer}
       <div class="reel rv"><video data-src="vid/reel1" poster="vid/reel1.jpg" muted loop playsinline webkit-playsinline preload="metadata"></video><button class="mu" aria-label="Activar sonido">🔇</button></div>
       <div class="reel rv"><video data-src="vid/reel2" poster="vid/reel2.jpg" muted loop playsinline webkit-playsinline preload="metadata"></video><button class="mu" aria-label="Activar sonido">🔇</button></div>
       <div class="reel rv"><video data-src="vid/reel3" poster="vid/reel3.jpg" muted loop playsinline webkit-playsinline preload="metadata"></video><button class="mu" aria-label="Activar sonido">🔇</button></div>
+      <div class="reel rv"><video data-src="vid/reel4" poster="vid/reel4.jpg" muted loop playsinline webkit-playsinline preload="metadata"></video><button class="mu" aria-label="Activar sonido">🔇</button></div>
     </div>
     <div class="center" style="margin-top:36px"><a class="btn g" href="#reservas">Reservar a Cristian</a></div>
   </div>
