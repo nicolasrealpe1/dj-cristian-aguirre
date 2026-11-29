@@ -239,6 +239,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .player.on .ythide{opacity:1;transform:none;pointer-events:auto}
 .ythide iframe{width:200px;height:200px;border:0;display:block}
 body.pon .fwa{bottom:310px}
+.ycl{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;cursor:pointer;z-index:2}
+body.vidoff .ythide{opacity:0!important;transform:translateY(12px) scale(.96)!important;pointer-events:none!important}
+body.vidoff .fwa{bottom:92px}
+body.vidoff .player .disc{cursor:pointer}
 .snd{background:var(--mg);color:#fff;border:0;border-radius:30px;padding:9px 16px;font:600 12px 'Poppins';cursor:pointer;animation:pulse2 1.8s infinite;white-space:nowrap}
 @keyframes pulse2{50%{transform:scale(1.06)}}
 .vid .yt-fb{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;gap:10px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 70%);font:600 13px 'Poppins';text-align:center}
@@ -494,7 +498,7 @@ body.pon .fwa{bottom:310px}
 
 <div class="player" id="player">
   <div class="bar"><i id="prog"></i></div>
-  <div class="disc"><img src="img/icon.png" alt=""></div><div class="ythide" title="Sonando ahora"><div id="ytp"></div></div>
+  <div class="disc"><img src="img/icon.png" alt=""></div><div class="ythide" title="Sonando ahora"><div id="ytp"></div><button class="ycl" id="ycl" aria-label="Ocultar video">✕</button></div>
   <div class="t"><b><span class="eq"><i></i><i></i><i></i><i></i></span><span id="tt">Show en vivo</span></b><small><span class="lv">● En vivo</span> DJ Cristian Aguirre</small></div>
   <button class="snd" id="snd" hidden>🔊 Activar sonido</button>
   <button class="pb" id="prev" aria-label="Anterior">⏮</button>
@@ -586,6 +590,9 @@ function fadeIn(){let v=0;bar.setVolume(0);const t=setInterval(()=>{v+=2;bar.set
 let wantSound=false,silent=false;
 function unlock(){wantSound=true;silent=false;if(unlocked||!ready)return;unlocked=true;snd.hidden=true;bar.unMute();fadeIn();if(bar.getPlayerState()!==1)bar.playVideo()}
 // Pantalla de entrada: el clic en "Entrar con sonido" es el permiso que piden los navegadores para sonar
+// ✕ esconde el mini video (la música sigue); tocar el logo del reproductor lo vuelve a mostrar
+document.getElementById('ycl').onclick=e=>{e.stopPropagation();document.body.classList.add('vidoff')};
+document.querySelector('.player .disc').onclick=()=>document.body.classList.remove('vidoff');
 const gate=document.getElementById('gate');
 const closeGate=()=>{gate.classList.add('out');setTimeout(()=>gate.remove(),700)};
 document.getElementById('gateGo').onclick=e=>{e.stopPropagation();unlock();closeGate();
