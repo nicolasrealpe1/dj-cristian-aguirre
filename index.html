@@ -235,13 +235,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .player.on .disc{animation:spin 6s linear infinite;border-color:var(--mg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* mini video visible (YouTube solo cuenta vistas de reproductores visibles de 200x200 o más) */
-.ythide{position:fixed;right:18px;bottom:92px;width:200px;height:200px;border-radius:14px;overflow:hidden;background:#000;border:2px solid var(--mg);box-shadow:0 12px 34px rgba(0,0,0,.6);z-index:61;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s}
+.ythide{position:fixed;left:18px;bottom:92px;width:200px;height:200px;border-radius:22px;overflow:hidden;background:#000;border:2px solid var(--mg);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 26px rgba(200,0,30,.45),0 14px 34px rgba(0,0,0,.6);z-index:61;opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s}
 .player.on .ythide{opacity:1;transform:none;pointer-events:auto}
 .ythide iframe{width:200px;height:200px;border:0;display:block}
-body.pon .fwa{bottom:310px}
+
 .ycl{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;cursor:pointer;z-index:2}
 body.vidoff .ythide{opacity:0!important;transform:translateY(12px) scale(.96)!important;pointer-events:none!important}
-body.vidoff .fwa{bottom:92px}
+
 body.vidoff .player .disc{cursor:pointer}
 .snd{background:var(--mg);color:#fff;border:0;border-radius:30px;padding:9px 16px;font:600 12px 'Poppins';cursor:pointer;animation:pulse2 1.8s infinite;white-space:nowrap}
 @keyframes pulse2{50%{transform:scale(1.06)}}
