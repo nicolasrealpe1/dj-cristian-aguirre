@@ -1,0 +1,20 @@
+name: Seguidores semanales
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # lunes 8:00 a. m. Colombia
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot/stats.py
+      - run: |
+          git config user.name "bot-seguidores"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Seguidores actualizados"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
