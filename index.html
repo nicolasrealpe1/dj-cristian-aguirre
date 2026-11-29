@@ -648,7 +648,7 @@ function check(){let best=null,br=0;
  rs.forEach(r=>{const v=r.querySelector('video');
   if(r===best){if(v.paused)v.play().catch(()=>{})}
   else{if(!v.paused)v.pause();if(!v.muted)quiet(r);if((ratio.get(r)||0)<.1)delete r.dataset.off}});
- if(best&&unlocked&&!best.dataset.off&&best!==cur)sound(best);
+ // se reproducen solos en silencio; el sonido solo se activa tocando 🔇
  if(cur&&cur!==best)quiet(cur)}
 let tk=0;const sched=()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;check()})}};
 addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);strip.addEventListener('scroll',sched,{passive:true});
