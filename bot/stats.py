@@ -8,6 +8,7 @@ import re, urllib.request
 PERFILES = {
     "ig": ("https://www.instagram.com/cristian_aguirreoficial/", r'content="([\d.,]+\s*[KkMm]?) (?:Followers|seguidores)'),
     "yt": ("https://www.youtube.com/@CristianAguirreOficial", r'"([\d.,]+\s*[KkMm]?)\s*(?:suscriptores|subscribers)"'),
+    "fb": ("https://www.facebook.com/cristian.huila", r'([\d.]+)(?:&#xa0;|\s)seguidores'),
     # Para sumar TikTok o Facebook, agregar aquí su enlace y patrón:
     # "tt": ("https://www.tiktok.com/@usuario", r'"followerCount":(\d+)'),
 }
